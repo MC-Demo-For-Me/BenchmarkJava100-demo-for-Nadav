@@ -10,6 +10,8 @@
 </head>
 <body>
     <form action="/benchmark/cmdi-02/BenchmarkTest02429" method="POST" id="FormBenchmarkTest02429" autocomplete="off">
+        <input type="hidden" name="CSRFToken" id="CSRFToken">
+        <script>document.getElementById('CSRFToken').value = Cookies.get('CSRFToken') || '';</script>
         <div>
             <label>Please enter your details:</label>
         </div>
