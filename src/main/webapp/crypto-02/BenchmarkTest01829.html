@@ -10,6 +10,7 @@
 </head>
 <body>
     <form action="/benchmark/crypto-02/BenchmarkTest01829" method="POST" id="FormBenchmarkTest01829" autocomplete="off">
+        <input type="hidden" name="csrfmiddlewaretoken" id="csrfmiddlewaretoken">
         <div>
             <p>Here is the image you are looking for: &nbsp;</p>
         </div>
@@ -23,5 +24,10 @@
             <input type="submit" value="Test it!" />
         </div>
     </form>
+<script type="text/javascript">
+    document.getElementById('FormBenchmarkTest01829').addEventListener('submit', function() {
+        document.getElementById('csrfmiddlewaretoken').value = Cookies.get('csrftoken') || '';
+    });
+</script>
 </body>
 </html>
