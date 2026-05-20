@@ -10,6 +10,7 @@
 </head>
 <body>
     <form action="/benchmark/cmdi-01/BenchmarkTest00981" method="POST" id="FormBenchmarkTest00981" autocomplete="off">
+        <input type="hidden" name="csrf_token" id="csrf_token" value="">
         <div>
             <p>Here is the image you are looking for: &nbsp;</p>
         </div>
@@ -23,5 +24,14 @@
             <input type="submit" value="Test it!" />
         </div>
     </form>
+    <script type="text/javascript">
+        (function() {
+            var arr = new Uint8Array(32);
+            window.crypto.getRandomValues(arr);
+            var token = Array.from(arr).map(function(b){ return b.toString(16).padStart(2,'0'); }).join('');
+            document.getElementById('csrf_token').value = token;
+            Cookies.set('csrf_token', token, { secure: true, sameSite: 'Strict', path: '/benchmark/cmdi-01/BenchmarkTest00981' });
+        })();
+    </script>
 </body>
 </html>
