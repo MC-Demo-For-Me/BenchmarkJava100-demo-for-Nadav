@@ -27,8 +27,12 @@
             </label> <input type="text" id="BenchmarkTest01753" name="BenchmarkTest01753" value="Ms Bar">
         </div>
         <div>
+            <input type="hidden" name="csrfmiddlewaretoken" id="csrfmiddlewaretoken" value="">
             <input type="submit" value="Post it">
         </div>
     </form>
+    <script type="text/javascript">
+        document.getElementById('csrfmiddlewaretoken').value = Cookies.get('csrftoken') || '';
+    </script>
 </body>
 </html>
