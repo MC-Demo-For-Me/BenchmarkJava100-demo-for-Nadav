@@ -10,6 +10,15 @@
 </head>
 <body>
     <form action="/benchmark/crypto-02/BenchmarkTest02195" method="POST" id="FormBenchmarkTest02195" autocomplete="off">
+        <input type="hidden" name="csrf_token" id="csrf_token_field" value="">
+        <script>
+        (function(){
+            var name='BENCHMARK_CSRF=',ca=document.cookie.split(';'),token='';
+            for(var i=0;i<ca.length;i++){var c=ca[i].trim();if(c.indexOf(name)===0){token=decodeURIComponent(c.substring(name.length));break;}}
+            if(!token){var b=new Uint8Array(16);crypto.getRandomValues(b);token=Array.from(b,function(x){return('0'+x.toString(16)).slice(-2);}).join('');document.cookie=name+token+'; SameSite=Strict; path=/';}
+            document.getElementById('csrf_token_field').value=token;
+        })();
+        </script>
         <div>
             <label>Please enter your details:</label>
         </div>
