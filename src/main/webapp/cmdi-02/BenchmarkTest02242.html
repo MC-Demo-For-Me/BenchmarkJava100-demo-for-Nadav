@@ -10,6 +10,7 @@
 </head>
 <body>
     <form action="/benchmark/cmdi-02/BenchmarkTest02242" method="POST" id="FormBenchmarkTest02242" autocomplete="off">
+        {% csrf_token %}
         <p>Please make your car selection, and edit the value to be sent [value]:</p>
         <select name="BenchmarkTest02242" multiple>
             <option value="ECHOOO" selected>Audi. [ECHOOO]</option>
