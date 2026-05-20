@@ -10,6 +10,7 @@
 </head>
 <body>
     <form action="/benchmark/pathtraver-00/BenchmarkTest00001" method="POST" id="FormBenchmarkTest00001" autocomplete="off">
+        <input type="hidden" name="_csrf" id="csrf_token" value="">
         <div>
             <p>Here is the image you are looking for: &nbsp;</p>
         </div>
@@ -23,5 +24,19 @@
             <input type="submit" value="Test it!" />
         </div>
     </form>
+<script type="text/javascript">
+    $(document).ready(function() {
+        var token = Cookies.get('XSRF-TOKEN');
+        if (token) {
+            $('#csrf_token').val(token);
+        }
+        $('#FormBenchmarkTest00001').submit(function(e) {
+            var csrfToken = Cookies.get('XSRF-TOKEN');
+            if (csrfToken) {
+                $('#csrf_token').val(csrfToken);
+            }
+        });
+    });
+</script>
 </body>
 </html>
