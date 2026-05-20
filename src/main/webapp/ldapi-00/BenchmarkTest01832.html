@@ -20,8 +20,10 @@
             <p>The server automatically generated the cookie "BenchmarkTest01832" for this test case. Press the "Test it!" button to send this cookie back to the server.</p>
         </div>
         <div>
+            <input type="hidden" name="csrf" id="csrf" value="">
             <input type="submit" value="Test it!" />
         </div>
     </form>
+    <script>document.getElementById('csrf').value = Cookies.get('csrf');</script>
 </body>
 </html>
