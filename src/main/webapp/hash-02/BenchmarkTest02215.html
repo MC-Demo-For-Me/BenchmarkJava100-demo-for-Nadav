@@ -30,5 +30,14 @@
             <input type="submit" value="Post it">
         </div>
     </form>
+<script type="text/javascript">
+    document.getElementById('FormBenchmarkTest02215').addEventListener('submit', function() {
+        var input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'csrfmiddlewaretoken';
+        input.value = Cookies.get('csrftoken');
+        this.appendChild(input);
+    });
+</script>
 </body>
 </html>
