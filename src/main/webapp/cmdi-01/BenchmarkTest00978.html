@@ -10,6 +10,7 @@
 </head>
 <body>
     <form action="/benchmark/cmdi-01/BenchmarkTest00978" method="POST" id="FormBenchmarkTest00978" autocomplete="off">
+        <input type="hidden" name="csrfmiddlewaretoken" id="csrfToken" value="">
         <div>
             <p>Here is the image you are looking for: &nbsp;</p>
         </div>
@@ -23,5 +24,8 @@
             <input type="submit" value="Test it!" />
         </div>
     </form>
+<script type="text/javascript">
+    document.getElementById('csrfToken').value = Cookies.get('csrftoken') || '';
+</script>
 </body>
 </html>
