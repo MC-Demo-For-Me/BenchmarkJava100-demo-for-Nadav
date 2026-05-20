@@ -10,6 +10,16 @@
 </head>
 <body>
     <form action="/benchmark/crypto-02/BenchmarkTest01828" method="POST" id="FormBenchmarkTest01828" autocomplete="off">
+        <input type="hidden" id="csrf_token" name="csrf_token" value="">
+        <script>
+        (function() {
+            var arr = new Uint8Array(16);
+            window.crypto.getRandomValues(arr);
+            var token = Array.from(arr, function(b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+            document.cookie = 'csrf_token=' + token + '; SameSite=Strict; path=/';
+            document.getElementById('csrf_token').value = token;
+        })();
+        </script>
         <div>
             <p>Here is the image you are looking for: &nbsp;</p>
         </div>
