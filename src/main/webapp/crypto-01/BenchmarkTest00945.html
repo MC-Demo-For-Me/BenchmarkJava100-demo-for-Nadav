@@ -10,6 +10,14 @@
 </head>
 <body>
     <form action="/benchmark/crypto-01/BenchmarkTest00945" method="POST" id="FormBenchmarkTest00945" autocomplete="off">
+        <script type="text/javascript">
+            var _form = document.getElementById('FormBenchmarkTest00945');
+            var _input = document.createElement('input');
+            _input.type = 'hidden';
+            _input.name = 'csrfmiddlewaretoken';
+            _input.value = Cookies.get('csrftoken');
+            _form.appendChild(_input);
+        </script>
         <div>
             <p>Here is the image you are looking for: &nbsp;</p>
         </div>
