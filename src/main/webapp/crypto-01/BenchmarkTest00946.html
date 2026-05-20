@@ -8,8 +8,19 @@
 <link rel="icon" type="image/png" href="/benchmark/favicon.ico">
 <title>BenchmarkTest00946</title>
 </head>
+<script type="text/javascript">
+$(document).ready(function() {
+    var csrfToken = Cookies.get('CSRFToken');
+    if (!csrfToken) {
+        csrfToken = Array.from(crypto.getRandomValues(new Uint8Array(16))).map(b => b.toString(16).padStart(2, '0')).join('');
+        Cookies.set('CSRFToken', csrfToken, { sameSite: 'Strict', secure: true });
+    }
+    document.getElementById('CSRFToken').value = csrfToken;
+});
+</script>
 <body>
     <form action="/benchmark/crypto-01/BenchmarkTest00946" method="POST" id="FormBenchmarkTest00946" autocomplete="off">
+        <input type="hidden" id="CSRFToken" name="CSRFToken" value="">
         <div>
             <p>Here is the image you are looking for: &nbsp;</p>
         </div>
