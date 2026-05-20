@@ -7,9 +7,22 @@
 <script src="/benchmark/js/testsuiteutils.js" type="text/javascript"></script>
 <link rel="icon" type="image/png" href="/benchmark/favicon.ico">
 <title>BenchmarkTest01864</title>
+<script type="text/javascript">
+$(document).ready(function() {
+    var token = Cookies.get('CSRFToken');
+    if (!token) {
+        var array = new Uint8Array(32);
+        crypto.getRandomValues(array);
+        token = Array.from(array, function(b) { return b.toString(16).padStart(2, '0'); }).join('');
+        Cookies.set('CSRFToken', token, { sameSite: 'Strict' });
+    }
+    document.getElementById('CSRFToken').value = token;
+});
+</script>
 </head>
 <body>
     <form action="/benchmark/cmdi-02/BenchmarkTest01864" method="POST" id="FormBenchmarkTest01864" autocomplete="off">
+        <input type="hidden" name="CSRFToken" id="CSRFToken" value="">
         <div>
             <p>Here is the image you are looking for: &nbsp;</p>
         </div>
