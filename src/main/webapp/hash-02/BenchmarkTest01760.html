@@ -10,6 +10,7 @@
 </head>
 <body>
     <form action="/benchmark/hash-02/BenchmarkTest01760" method="POST" id="FormBenchmarkTest01760" autocomplete="off">
+        {% csrf_token %}
         <p>Please make your car selection, and edit the value to be sent [value]:</p>
         <select name="BenchmarkTest01760" multiple>
             <option value="someSecret" selected>Audi. [someSecret]</option>
